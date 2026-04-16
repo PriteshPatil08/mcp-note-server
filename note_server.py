@@ -1,9 +1,11 @@
+import os
+import sys
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
-DB_PATH = Path(__file__).parent / "notes.db"
+DB_PATH = Path(os.environ.get("NOTE_STORE_DB_PATH", Path(__file__).parent / "notes.db"))
 
 mcp = FastMCP("Note Store")
 
@@ -96,4 +98,5 @@ def delete_note(id: int) -> str:
 
 if __name__ == "__main__":
     init_db()
-    mcp.run()
+    transport = "sse" if "--transport" in sys.argv and "sse" in sys.argv else "stdio"
+    mcp.run(transport=transport)
