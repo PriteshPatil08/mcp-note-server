@@ -1,0 +1,15 @@
+[project]
+name = "mcp-note-server"
+version = "0.1.0"
+description = "A lightweight MCP server for saving and retrieving notes, backed by SQLite."
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+mcp-note-server = "note_server:mcp.run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
